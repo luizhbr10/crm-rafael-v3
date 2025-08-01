@@ -1,4 +1,4 @@
-/* Custom styles for CRM Comercial */
+/* Custom styles for NerdCRM */
 
 /* General improvements */
 .min-vh-100 {
@@ -231,4 +231,35 @@ canvas {
 
 [data-bs-theme="dark"] .pagination .page-link:hover {
     background-color: var(--bs-gray-800);
+}
+
+/* Theme toggle button */
+#theme-toggle {
+    border: none;
+    background: none;
+    color: var(--bs-navbar-color);
+    padding: 0.5rem;
+    margin-right: 0.5rem;
+}
+
+#theme-toggle:hover {
+    color: var(--bs-primary);
+    background: none;
+}
+
+#theme-toggle:focus {
+    box-shadow: none;
+}
+
+/* Light theme specific adjustments */
+[data-bs-theme="light"] .navbar-dark {
+    background-color: var(--bs-dark) !important;
+}
+
+[data-bs-theme="light"] .bg-dark {
+    background-color: var(--bs-dark) !important;
+}
+
+[data-bs-theme="light"] .text-light {
+    color: var(--bs-light) !important;
 }

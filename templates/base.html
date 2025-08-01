@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}CRM Comercial{% endblock %}</title>
+    <title>{% block title %}NerdCRM{% endblock %}</title>
     
     <!-- Bootstrap CSS -->
     <link href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css" rel="stylesheet">
@@ -23,7 +23,7 @@
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
         <div class="container">
             <a class="navbar-brand" href="{{ url_for('dashboard') }}">
-                <i class="fas fa-chart-line me-2"></i>CRM Comercial
+                <i class="fas fa-chart-line me-2"></i>NerdCRM
             </a>
             
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -60,6 +60,11 @@
                 </ul>
                 
                 <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <button class="nav-link btn btn-link" id="theme-toggle" type="button">
+                            <i class="fas fa-moon" id="theme-icon"></i>
+                        </button>
+                    </li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
                             <i class="fas fa-user-circle me-1"></i>{{ session.user_name }}
@@ -101,13 +106,46 @@
     {% if session.user_id %}
     <footer class="bg-dark text-light py-3 mt-5">
         <div class="container text-center">
-            <small>&copy; 2024 CRM Comercial. Sistema de gerenciamento de relacionamento com clientes.</small>
+            <small>&copy; 2025 NerdCRM.</small>
         </div>
     </footer>
     {% endif %}
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Theme Toggle JS -->
+    <script>
+        // Theme management
+        const html = document.documentElement;
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        
+        // Get stored theme or default to dark
+        const getStoredTheme = () => localStorage.getItem('theme') || 'dark';
+        const setStoredTheme = theme => localStorage.setItem('theme', theme);
+        
+        // Set theme
+        const setTheme = theme => {
+            html.setAttribute('data-bs-theme', theme);
+            if (themeIcon) {
+                themeIcon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+            }
+            setStoredTheme(theme);
+        };
+        
+        // Initialize theme
+        setTheme(getStoredTheme());
+        
+        // Theme toggle event
+        if (themeToggle) {
+            themeToggle.addEventListener('click', () => {
+                const currentTheme = html.getAttribute('data-bs-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                setTheme(newTheme);
+            });
+        }
+    </script>
     
     <!-- Custom JS -->
     {% block scripts %}{% endblock %}

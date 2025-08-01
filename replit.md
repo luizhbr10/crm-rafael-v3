@@ -1,8 +1,8 @@
-# CRM Comercial
+# NerdCRM
 
 ## Overview
 
-CRM Comercial is a comprehensive customer relationship management system built with Flask, designed for small to medium businesses. The application provides lead tracking, deal management, pipeline customization, and analytics capabilities. It features a modern web interface with dark theme support and includes webhook functionality for automated lead capture from external sources.
+NerdCRM is a comprehensive customer relationship management system built with Flask, designed for small to medium businesses. The application provides lead tracking, deal management, pipeline customization, and analytics capabilities. It features a modern web interface with both dark and light theme support and includes webhook functionality for automated lead capture from external sources.
 
 ## User Preferences
 
