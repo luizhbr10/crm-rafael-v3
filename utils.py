@@ -132,7 +132,12 @@ def get_leads_by_source(user_id):
         Lead.user_id == user_id
     ).group_by(LeadSource.source_name).all()
     
-    return [{'source': r.source_name, 'count': r.count} for r in results]
+    # Convert to dictionary format for easy template access
+    source_dict = {}
+    for r in results:
+        source_dict[r.source_name] = r.count
+    
+    return source_dict
 
 def get_deals_by_stage(user_id):
     """Get deals count by stage for analytics"""

@@ -23,7 +23,7 @@ def login():
         
         if not email or not password:
             flash('Email e senha são obrigatórios.', 'error')
-            return render_template('login.html')
+            return render_template('login_modern.html')
         
         user = User.query.filter_by(email=email).first()
         
@@ -34,7 +34,7 @@ def login():
         else:
             flash('Email ou senha incorretos.', 'error')
     
-    return render_template('login.html')
+    return render_template('login_modern.html')
 
 @app.route('/register', methods=['GET', 'POST'])
 def register():
@@ -49,20 +49,20 @@ def register():
         # Validation
         if not all([name, email, password, confirm_password]):
             flash('Todos os campos obrigatórios devem ser preenchidos.', 'error')
-            return render_template('register.html')
+            return render_template('register_modern.html')
         
         if password != confirm_password:
             flash('As senhas não coincidem.', 'error')
-            return render_template('register.html')
+            return render_template('register_modern.html')
         
         if len(password) < 6:
             flash('A senha deve ter pelo menos 6 caracteres.', 'error')
-            return render_template('register.html')
+            return render_template('register_modern.html')
         
         # Check if user already exists
         if User.query.filter_by(email=email).first():
             flash('Este email já está cadastrado.', 'error')
-            return render_template('register.html')
+            return render_template('register_modern.html')
         
         # Create new user
         user = User(name=name, email=email, company=company)
@@ -82,7 +82,7 @@ def register():
             logging.error(f"Error creating user: {e}")
             flash('Erro ao criar conta. Tente novamente.', 'error')
     
-    return render_template('register.html')
+    return render_template('register_modern.html')
 
 @app.route('/logout')
 def logout():
@@ -98,15 +98,19 @@ def dashboard():
     user = get_current_user()
     stats = get_dashboard_stats(user.id)
     
+    # Get lead sources data
+    lead_sources = get_leads_by_source(user.id)
+    
     # Recent leads (last 10)
     recent_leads = Lead.query.filter_by(user_id=user.id).order_by(Lead.created_at.desc()).limit(10).all()
     
     # Recent deals (last 10)
     recent_deals = Deal.query.join(Lead).filter(Lead.user_id == user.id).order_by(Deal.created_at.desc()).limit(10).all()
     
-    return render_template('dashboard.html', 
+    return render_template('dashboard_modern.html', 
                          user=user, 
                          stats=stats, 
+                         lead_sources=lead_sources,
                          recent_leads=recent_leads,
                          recent_deals=recent_deals)
 
