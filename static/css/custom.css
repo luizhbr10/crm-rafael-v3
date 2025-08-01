@@ -251,15 +251,153 @@ canvas {
     box-shadow: none;
 }
 
-/* Light theme specific adjustments */
+/* Light theme overrides */
+[data-bs-theme="light"] {
+    --bs-body-bg: #f8f9fa;
+    --bs-body-color: #212529;
+    --bs-emphasis-color: #000;
+    --bs-secondary-color: #6c757d;
+    --bs-tertiary-color: #6c757d;
+    --bs-border-color: #dee2e6;
+    --bs-secondary-bg: #e9ecef;
+    --bs-tertiary-bg: #f8f9fa;
+}
+
+/* Navigation light theme */
 [data-bs-theme="light"] .navbar-dark {
-    background-color: var(--bs-dark) !important;
+    background-color: #fff !important;
+    border-bottom: 1px solid #dee2e6;
+    box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,0.075);
 }
 
-[data-bs-theme="light"] .bg-dark {
-    background-color: var(--bs-dark) !important;
+[data-bs-theme="light"] .navbar-dark .navbar-brand,
+[data-bs-theme="light"] .navbar-dark .nav-link {
+    color: #212529 !important;
 }
 
-[data-bs-theme="light"] .text-light {
-    color: var(--bs-light) !important;
+[data-bs-theme="light"] .navbar-dark .nav-link:hover,
+[data-bs-theme="light"] .navbar-dark .nav-link:focus {
+    color: #0d6efd !important;
+}
+
+[data-bs-theme="light"] .navbar-dark .navbar-toggler {
+    border-color: #dee2e6;
+}
+
+[data-bs-theme="light"] .navbar-dark .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%2833, 37, 41, 0.75%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* Cards and panels light theme */
+[data-bs-theme="light"] .card {
+    background-color: #fff;
+    border-color: #dee2e6;
+    box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,0.075);
+}
+
+[data-bs-theme="light"] .card-header {
+    background-color: #f8f9fa;
+    border-bottom-color: #dee2e6;
+    color: #212529;
+}
+
+/* Tables light theme */
+[data-bs-theme="light"] .table {
+    color: #212529;
+}
+
+[data-bs-theme="light"] .table-striped > tbody > tr:nth-of-type(odd) > td,
+[data-bs-theme="light"] .table-striped > tbody > tr:nth-of-type(odd) > th {
+    background-color: rgba(0,0,0,0.025);
+}
+
+[data-bs-theme="light"] .table-hover > tbody > tr:hover > td,
+[data-bs-theme="light"] .table-hover > tbody > tr:hover > th {
+    background-color: rgba(0,0,0,0.075);
+}
+
+/* Buttons light theme adjustments */
+[data-bs-theme="light"] .btn-outline-secondary {
+    color: #6c757d;
+    border-color: #6c757d;
+}
+
+[data-bs-theme="light"] .btn-outline-secondary:hover {
+    color: #fff;
+    background-color: #6c757d;
+    border-color: #6c757d;
+}
+
+/* Dropdown light theme */
+[data-bs-theme="light"] .dropdown-menu {
+    background-color: #fff;
+    border-color: #dee2e6;
+    box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.175);
+}
+
+[data-bs-theme="light"] .dropdown-item {
+    color: #212529;
+}
+
+[data-bs-theme="light"] .dropdown-item:hover,
+[data-bs-theme="light"] .dropdown-item:focus {
+    background-color: #f8f9fa;
+    color: #1e2125;
+}
+
+[data-bs-theme="light"] .dropdown-divider {
+    border-top-color: #dee2e6;
+}
+
+/* Forms light theme */
+[data-bs-theme="light"] .form-control,
+[data-bs-theme="light"] .form-select {
+    background-color: #fff;
+    border-color: #ced4da;
+    color: #212529;
+}
+
+[data-bs-theme="light"] .form-control:focus,
+[data-bs-theme="light"] .form-select:focus {
+    background-color: #fff;
+    border-color: #86b7fe;
+    color: #212529;
+    box-shadow: 0 0 0 0.25rem rgba(13,110,253,0.25);
+}
+
+/* Badge light theme */
+[data-bs-theme="light"] .badge {
+    color: #fff;
+}
+
+/* Footer light theme */
+[data-bs-theme="light"] footer {
+    background-color: #f8f9fa !important;
+    border-top: 1px solid #dee2e6;
+    color: #6c757d !important;
+}
+
+/* Alert light theme */
+[data-bs-theme="light"] .alert-success {
+    color: #0f5132;
+    background-color: #d1e7dd;
+    border-color: #badbcc;
+}
+
+[data-bs-theme="light"] .alert-danger {
+    color: #842029;
+    background-color: #f8d7da;
+    border-color: #f5c2c7;
+}
+
+[data-bs-theme="light"] .alert-warning {
+    color: #664d03;
+    background-color: #fff3cd;
+    border-color: #ffecb5;
+}
+
+[data-bs-theme="light"] .alert-info {
+    color: #055160;
+    background-color: #cff4fc;
+    border-color: #b8daff;
 }
